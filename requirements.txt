@@ -1,0 +1,12 @@
+kafka-python==3.0.0
+py4j==0.10.9.9
+pyspark==4.3.0
+numpy
+pandas
+scikit-learn
+joblib
+pyarrow
+fastapi
+uvicorn
+httpx
+pytest

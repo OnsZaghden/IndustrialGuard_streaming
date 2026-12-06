@@ -1,0 +1,51 @@
+--- a/.gitignore
++++ b/.gitignore
+@@ -4,3 +4,6 @@
+ spark-warehouse/
+ metastore_db/
+ *.log
++.pytest_cache/
++node_modules/
++frontend/dist/
+--- a/frontend/src/api.js
++++ b/frontend/src/api.js
+@@ -2,8 +2,9 @@
+ 
+ export const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+ 
+-// Seuil d'alerte fixe (affichage temps réel)
+-export const FIXED_THRESHOLD = 0.1919
++// Valeur de secours tant que l'API n'a pas encore publié sa politique d'alerte.
++// La vraie valeur vient de metrics.policy.threshold (data/models/hai_pca_residual/alert_policy.json).
++export const DEFAULT_THRESHOLD = 0.1919
+ 
+ export const LiveContext = createContext(null)
+ export const useLive = () => useContext(LiveContext)
+--- a/frontend/src/Streaming.jsx
++++ b/frontend/src/Streaming.jsx
+@@ -1,5 +1,5 @@
+ import { useState } from 'react'
+-import { FIXED_THRESHOLD, acknowledge, useLive } from './api.js'
++import { DEFAULT_THRESHOLD, acknowledge, useLive } from './api.js'
+ 
+ const W = 720
+ const H = 220
+@@ -29,7 +29,7 @@
+   const [localAcks, setLocalAcks] = useState({})
+ 
+   const { metrics: m, incidents, pipeline } = live
+-  const threshold = FIXED_THRESHOLD
++  const threshold = m?.policy?.threshold ?? DEFAULT_THRESHOLD
+ 
+   const points = live.points.slice(-WINDOW_SIZE)
+   const n = points.length
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -10,7 +10,6 @@
+     "preview": "vite preview"
+   },
+   "dependencies": {
+-    "axios": "^1.22.0",
+     "lucide-react": "^1.87.0",
+     "react": "^19.3.1",
+     "react-dom": "^19.3.1",
