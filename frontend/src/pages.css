@@ -1,0 +1,93 @@
+a.nav-item { text-decoration: none; }
+.status-dot.down { background: #ff6b6b; }
+.replay-badge.is-replay { background: #4a3a17; color: #ffc861; }
+.replay-badge.is-replay span { background: #ffc861; }
+.ig-unack { padding: 7px 10px; border-radius: 20px; background: #482832; color: #ff9b9b; font-size: 10px; font-weight: 700; text-decoration: none; }
+.ig-page { display: grid; gap: 18px; }
+.ig-toolbar { display: flex; gap: 8px; align-items: center; }
+.ig-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid #2a3a50; background: #111d30; color: #dce8f3; font-size: 12px; cursor: pointer; }
+.ig-btn.on { background: #173a36; color: #4cdbbd; border-color: #27b9a5; }
+.ig-btn:disabled { opacity: .5; cursor: default; }
+.ig-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .ig-two { grid-template-columns: 1fr; } }
+.ig-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ig-table th, .ig-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #1d2b40; }
+.ig-table th { color: #8194a9; font-size: 11px; font-weight: 600; }
+.ig-table td.num, .ig-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ig-bar { height: 8px; border-radius: 4px; background: #1d2b40; overflow: hidden; }
+.ig-bar > div { height: 100%; background: #27b9a5; }
+.ig-note { color: #8194a9; font-size: 12px; line-height: 1.5; }
+.prediction-status.run { background: #173a36; color: #4cdbbd; }
+.prediction-status.wait { background: #263449; color: #9ba9bc; }
+.prediction-status.off { background: #482832; color: #ff9b9b; }
+.prediction-status.warn { background: #4a3a17; color: #ffc861; }
+.prediction-status.unknown { background: #263449; color: #9ba9bc; }
+
+/* Correctif : les titres de page sont des <h1> mais App.css ne style que .welcome-section h2,
+   donc ils héritaient du style « template Vite » de index.css (56 px, centré). */
+.ig-page { text-align: left; }
+.ig-page h1 { margin: 0 0 5px; font-size: 20px; letter-spacing: 0; color: #f0f4fa; }
+.ig-page h2 { margin: 0 0 10px; font-size: 14px; letter-spacing: 0; color: #edf3fb; }
+
+/* Page Streaming */
+.sg-page { gap: 20px; }
+.sg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-top: 28px; }
+.sg-status { padding: 7px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.sg-active { background: #173a36; color: #4cdbbd; }
+.sg-paused { background: #4a3a17; color: #ffc861; }
+.sg-disconnected { background: #482832; color: #ff9b9b; }
+.sg-controls { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; padding: 14px 16px; border: 1px solid #203049; border-radius: 12px; background: #101d30; font-size: 12px; color: #c4d0de; }
+.sg-controls fieldset { display: flex; gap: 12px; align-items: center; margin: 0; padding: 0; border: 0; }
+.sg-controls legend { float: left; margin-right: 10px; padding: 0; color: #8194a9; }
+.sg-controls label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.sg-slider { gap: 10px; }
+.sg-slider input { width: 160px; accent-color: #27b9a5; }
+.sg-controls input:focus-visible, .ig-btn:focus-visible { outline: 2px solid #4cdbbd; outline-offset: 2px; }
+.sg-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.sg-kpis > div { padding: 12px 14px; border: 1px solid #203049; border-radius: 10px; background: #101d30; }
+.sg-kpis dt { color: #8194a9; font-size: 11px; }
+.sg-kpis dd { margin: 4px 0 0; color: #edf3fb; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sg-chart { width: 100%; height: auto; border: 1px solid #203049; border-radius: 12px; background: #0e192b; }
+.sg-axis { display: flex; justify-content: space-between; margin-top: 4px; color: #8194a9; font-size: 11px; }
+.sg-atk { fill: #ff6b6b; fill-opacity: .22; }
+.sg-thr { stroke: #ffc861; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.sg-raw { stroke: #527fba; stroke-width: 1; stroke-opacity: .7; }
+.sg-line { stroke: #27b9a5; stroke-width: 2; }
+.sg-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 8px 0 0; color: #9ba9bc; font-size: 11px; }
+.sg-key { display: inline-block; width: 14px; height: 8px; margin-right: 5px; border-radius: 2px; vertical-align: middle; }
+.sg-k-atk { background: rgba(255, 107, 107, .4); }
+.sg-k-thr { background: #ffc861; }
+.sg-k-raw { background: #527fba; }
+.sg-k-line { background: #27b9a5; }
+.sg-inc { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 12px; color: #c4d0de; }
+.sg-inc li { padding: 10px 12px; border: 1px solid #203049; border-radius: 10px; background: #101d30; line-height: 1.8; }
+.sg-inc .ig-btn { margin-left: 8px; padding: 3px 9px; font-size: 11px; }
+.sg-state { font-weight: 700; }
+.sg-state.sg-open { color: #ff9b9b; }
+.sg-state.sg-closed { color: #4cdbbd; }
+@media (max-width: 700px) { .sg-head { flex-direction: column; } }
+
+/* Supervision du retard */
+.lag-page-head { align-items: flex-start; gap: 12px; }
+.lag-refresh { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.lag-notice { padding: 12px 15px; border: 1px solid #75444a; border-radius: 8px; background: #38232c; color: #ffb6b6; font-size: 12px; }
+.lag-notice.is-unknown { border-color: #67562e; background: #332d20; color: #f0d18a; }
+.lag-metrics .metric-value { font-size: 22px; }
+.lag-alert-list { display: grid; gap: 10px; }
+.lag-alert-item { padding: 12px; border: 1px solid #26374c; border-radius: 9px; background: #0e192b; }
+.lag-alert-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.lag-alert-title strong { color: #edf3fb; font-size: 12px; }
+.lag-alert-item p { margin: 8px 0; color: #c4d0de; font-size: 12px; line-height: 1.5; }
+.lag-alert-item small, .lag-updated { color: #8194a9; font-size: 10px; }
+.lag-empty { min-height: 120px; }
+.lag-table-wrap { width: 100%; overflow-x: auto; }
+.lag-table-wrap .ig-table { min-width: 540px; }
+.lag-updated { margin: 14px 0 0; }
+.lag-embedded > .ig-two {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 700px) {
+  .lag-page-head { flex-direction: column; }
+  .lag-metrics .metric-value { font-size: 19px; }
+}
+

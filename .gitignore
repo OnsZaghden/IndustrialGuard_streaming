@@ -1,0 +1,9 @@
+﻿.venv/
+__pycache__/
+data/
+spark-warehouse/
+metastore_db/
+*.log
+.pytest_cache/
+node_modules/
+frontend/dist/
